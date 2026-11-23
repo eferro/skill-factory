@@ -53,6 +53,12 @@ Pick any default emoji you like — it confirms Claude is reading your ground ru
 
 Without this line in your global CLAUDE.md, the `STARTER_CHARACTER` lines in skills might have unpredictable behavior.
 
+## Skills Published From Their Own Repositories
+
+Some skills are made here but live next to the tool they drive, so that tool's test suite keeps them honest. They are not in `output_skills/`; install them from their repository.
+
+- **ubc** — estimates uncertain quantities with [ubc](https://github.com/eferro/uncertain-bc), the bc-like Monte Carlo calculator, whenever an answer rests on guessed numbers; it installs ubc when missing. Source: `claude-plugin/skills/ubc/` in that repository. Install: `/plugin marketplace add eferro/uncertain-bc`, then `/plugin install ubc@uncertain-bc`.
+
 ## Updating Best Practices
 
 ```bash
