@@ -209,7 +209,7 @@ def create_user():
     username = data.get('username') or data.get('userName')  # Accept both
 
     if not username:
-        return {"error": "username or userName required"}, 400
+        return {'error': 'username or userName required'}, 400
 
     user = create_user(username=username)
     return {
@@ -257,7 +257,7 @@ def create_user():
     username = data.get('username')  # Only accept new field
 
     if not username:
-        return {"error": "username required"}, 400
+        return {'error': 'username required'}, 400
 
     user = create_user(username=username)
     return {"id": user.id, "username": user.username}
