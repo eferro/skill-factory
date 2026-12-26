@@ -1,58 +1,70 @@
 ---
 name: align
-description: Presents a proposed approach in progressive confirmable chunks with recommended decisions and alternatives. Use when aligning on a design, plan, or technical approach before implementation.
-argument-hint: [file|folder]
+description: Aligns on a design or plan before implementation by proposing it in confirmable chunks, with recommended decisions and alternatives.
 ---
 
 STARTER_CHARACTER = 🎯
 
-## Core Principle
+## Goal
 
-Propose, don't ask. Think first, then present your thinking for confirmation. The user's job is to course-correct, not to generate the approach.
+Align your mental model with the user's before implementation begins. Divergence found during implementation is expensive, so surface it now while changes are free.
 
-## Flow
+Think first, then propose the approach. It's easier to complain than to explain: a user looking at a concrete, scannable proposal spots what's wrong early and corrects you before you build the wrong thing.
+
+## Language
+
+Write the shortest message that is clear on the first read, using plain English words and complete sentences.
+
+## Flow: zoom in
+
+Start from high level and go lower. Zoom in one level at a time:
 
 ```
-Read input → Think internally → Present chunk → Confirm → Next chunk
-                                                   ↑            |
-                                                   └── Redirect ┘
+Goal → Big Picture → Straightforward Details → Non-obvious Decisions (one by one)
 ```
 
-- Read the input context
-- Think through the full approach internally
-- Present a rough outline of chunks coming — gives the user the full scope before drilling in
-- Present each chunk progressively, starting from the highest level of abstraction
-- Confirm each chunk with AskUserQuestion before moving to the next
-- Drill down only after the big picture is confirmed
+### 1. Goal
 
-## Presenting Chunks
+State what you understand the goal to be and why it matters. Keep it to a sentence or two. This catches the deepest misalignment, because if you're solving the wrong problem, nothing else matters.
 
-Each chunk is a coherent topic. Present it with:
-- ⭐ Recommended approach with brief rationale
+Confirm with the user that the goal is right before moving on.
+
+### 2. Big picture
+
+Present the overall shape of the approach: how do the pieces relate, what's the high-level flow. Use an ASCII diagram and a few sentences.
+
+Confirm with the user before going deeper.
+
+### 3. Straightforward details
+
+Decisions where there's only one reasonable approach.
+
+Group decisions where there's commonality that helps understand. 
+Organize the group around meaningful differences. 
+
+Include specific details when they change what the user is agreeing to, otherwise stay on higher level.
+
+Use short prose or bullets for simple choices. Use an ASCII diagram
+when seeing a relationship, structure, or flow makes the choice clearer.
+
+Describe the resulting behavior with complete statements.
+
+### 4. Non-obvious decisions
+
+Decisions with real tradeoffs, multiple valid approaches, or where your recommendation might surprise the user.
+
+First, present a brief index of what's coming, staying on high level: the problem titles only, without recommendations. This lets the user see the scope.
+
+Then walk through each one (or small related groups) with:
+- The problem: what is being decided, why it matters
+- ⭐ Recommended approach with rationale
 - ❌ Alternatives considered with why they were rejected
-- ASCII diagram when showing structure or flow
+- ASCII diagram if the item involves structure or flow
 
-### Grouping Decisions
+Confirm each with a question before moving to the next.
 
-Group related small decisions into a single chunk with ⭐/❌ for each choice within it.
+## When the user corrects you
 
-Anti-example: Presenting framework choice, state management choice, and styling choice as three separate confirmation rounds — these are all "Tech Stack" and belong in one chunk.
+Re-present the full updated version of whatever was corrected (goal, diagram, group, decision) before asking to proceed. Seeing the whole again often surfaces corrections the user would miss in a delta.
 
-Non-trivial decisions with major downstream implications get their own chunk.
-
-### Chunk Size
-
-Scannable in one read. If it needs scrolling, split it.
-
-## Handling Redirects
-
-When the user rejects a chunk, downstream design may change. Don't present pre-computed chunks that depend on the rejected one. Rethink from the redirect point forward.
-
-## Anti-patterns
-
-- Asking open-ended questions instead of proposing (the user invoked this to see YOUR thinking)
-- Presenting the entire design at once (defeats progressive confirmation)
-- Moving to the next chunk without explicit confirmation
-- Presenting trivial decisions one at a time
-- Skipping ASCII diagrams for structural or flow topics
-- Continuing with pre-planned chunks after a redirect without reconsidering
+After any correction or rejected recommendation, check which downstream items it affects. Flag them and rethink them before going on.
