@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -26,7 +28,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable
@@ -148,6 +149,58 @@ Skills run in a code execution environment where Claude has filesystem access, b
 
 <Frame>
   ![Agent Skills architecture, showing how Skills integrate with the agent's configuration and virtual machine](https://platform.claude.com/docs/images/agent-skills-architecture.svg)
+
+  * Agent + Skills + Computer
+  * Agent configuration
+    * Core system prompt
+    * Equipped Skills
+      * bigquery
+      * docx
+      * nda-review
+      * pdf
+      * pptx
+      * and more
+      * xlsx
+    * Equipped MCP servers
+      * MCP server 1
+      * MCP server 2
+      * MCP server 3
+    * The equipped MCP servers connect to the remote MCP servers
+  * Remote MCP servers (elsewhere on the internet)
+    * MCP server 1
+    * MCP server 2
+    * MCP server 3
+  * use computer
+  * From Agent configuration to Agent virtual machine
+  * Agent virtual machine
+    * Bash
+    * Python
+    * Nodejs
+    * Contents of Skill directories live in the agent computer’s file system
+      * Describes the Skill directories that follow
+      * File system
+        * skills/bigquery/
+          * Contents of skills/bigquery/
+            * SKILL.md
+            * datasources.md
+            * rules.md
+        * skills/docx/
+          * Contents of skills/docx/
+            * SKILL.md
+            * ooxml/
+              * Contents of skills/docx/ooxml/
+                * spec.md
+                * editing.md
+        * skills/nda-review/
+          * Contents of skills/nda-review/
+            * SKILL.md
+        * skills/pdf/
+          * Contents of skills/pdf/
+            * SKILL.md
+            * forms.md
+            * reference.md
+            * extract\_fields.py
+        * and more
 </Frame>
 
 **How Claude accesses Skill content:**
@@ -172,6 +225,35 @@ Here’s how Claude loads and uses the custom `pdf-processing` Skill from the ea
 
 <Frame>
   ![Skills loading into the context window: the progressive loading of Skill metadata and content](https://platform.claude.com/docs/images/agent-skills-context-window.svg)
+
+  * Skills and the context window
+  * Context window, from top to bottom
+    * System prompt
+      * \<...contents of the agent’s core system prompt...>
+      * Short snippets from each Skill appended to the system prompt
+        * Describes the Skill snippets that follow
+        * Skills
+          * bigquery
+          * docx
+          * nda-review
+          * pdf
+          * pptx
+          * and more
+          * xlsx
+    * Conversation, in order
+      * Initial message from user
+        * Describes the message that follows
+        * User: Fill out this PDF based on what you know about me
+        * Attached: /mnt/uploads/order\_form.pdf
+      * Claude decides to “trigger” the PDF Skill by reading it
+        * Describes the message that follows
+        * Claude: Certainly! I’ll use the PDF Skill to help
+        * Tool use: Bash (”cat /mnt/skills/pdf/SKILL.md”)
+      * Tool result: \{stdout: “...contents of the SKILL.md file...”}
+      * Claude decides to follow the reference from the SKILL.md to the forms.md file
+        * Describes the tool use that follows
+        * Tool use: Bash (”cat /mnt/skills/pdf/forms.md”)
+      * Tool result: \{stdout: “...contents of the forms.md file...”}
 </Frame>
 
 ## Where Skills work
@@ -370,26 +452,23 @@ Agent Skills are available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: List each Skill’s `type` and `skill_id` in `container.skills`, and include the code execution tool, whose container the Skills run in.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Attach skills in the agent’s `skills` array, or load them from a GitHub repository mounted on the session.
 
-* Availability: Available
-* Usage: List each Skill’s `type` and `skill_id` in `container.skills`, and include the code execution tool, whose container the Skills run in.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Available<sup>1</sup> | [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | All models |
+
+#### [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available<sup>1</sup> | All models |
 
 1. Hosted on Anthropic deployments only; the skill version download endpoint (`GET /v1/skills/{skill_id}/versions/{version}/content`) is not supported on Foundry.
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Available
-* Usage: Attach skills in the agent’s `skills` array, or load them from a GitHub repository mounted on the session.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
 
 ### Data handling
 
