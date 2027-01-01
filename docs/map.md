@@ -43,7 +43,7 @@ skill-factory/
     ├── testing/                        # tdd, nullables, approval-tests, bdd-with-approvals, mutation-testing, test-desiderata
     ├── design/                         # align, c4-diagrams, hexagonal-architecture, event-modeling, collaborative-design, domain-modeling, grill-with-docs, modern-cli-design, prototype
     ├── learning/                       # socratic-learning
-    ├── practices/                      # refactoring, refinement-loop, code-simplifier, complexity-review, hamburger-method, small-safe-steps, story-splitting, thin-wrappers, thinkies, capturing-project-knowledge, demo-with-narration, growing-outside-in-systems, hotspots
+    ├── practices/                      # refactoring, refinement-loop, code-simplifier, complexity-review, hamburger-method, incident-response, small-safe-steps, story-splitting, thin-wrappers, thinkies, capturing-project-knowledge, demo-with-narration, growing-outside-in-systems, hotspots
     ├── strategy/                       # strategy-kernel, behavior-okrs, llm-council
     ├── productivity/                   # handoff, grilling, grill-me, wait-what
     ├── tools/                          # traductor-bilingue

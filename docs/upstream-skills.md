@@ -48,3 +48,4 @@ methodology. There is no upstream skill to sync; see each `credits.md`.
 | design/event-modeling | dilgerma/spring-petclinic-kotlin `Claude.md` | 2026-02-01 |
 | practices/capturing-project-knowledge | Emilio Carrión gist | 2026-07-14 |
 | testing/nullables | James Shore, "Testing Without Mocks" | 2026-02-01 |
+| practices/incident-response | Own process; mitigation catalogue after Jennifer Mace, "Generic Mitigations" (Google SRE) | 2027-01-01 |
