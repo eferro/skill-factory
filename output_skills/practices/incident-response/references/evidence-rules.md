@@ -14,6 +14,8 @@ Checks to run on a claim before it goes into the incident document. Each one com
 - **Evidence must fall inside the firing window.** An event from before or after explains another moment.
 - **A monitor's triggered and recovered times measure the monitor.** Take the start, the end and the depth of the impact from the underlying metric over an explicit window.
 - **Check every number against the limits of its store:** how far back retention goes, the scrape or sample interval, and the maximum number of results a query returns. A spike can fall between two samples, and a count can stop at the result limit.
+- **A range query's step must be shorter than the event.** A firing that lasts ten minutes disappears at a one-hour step.
+- **Print the raw timestamps of a series once.** A metric that is reported in bursts leaves a window function with one sample, and a monitor on it can fire on that sample alone.
 - **Print the whole series before you describe a trend.**
 
 ## Samples and rates
@@ -27,7 +29,7 @@ Checks to run on a claim before it goes into the incident document. Each one com
 
 - **Match the name in the trigger exactly** to the workload, and look for near-namesakes.
 - **A word in a name or path is not a fact.** "temporary", "deprecated" and "manual" are labels. Read the definition and the usage.
-- **A recurrence does not inherit the earlier cause.** Derive this firing's trigger with its own tests.
+- **A recurrence does not inherit the earlier cause, and neither does a sibling.** Two firings of the same alert, even in one message, can have different causes. Derive each firing's trigger with its own tests.
 - **A closed task is not proof that its fix held.** Compare the window used to validate it with the rate of the problem. A problem that happens once in five days needs weeks of quiet, not one day.
 - **A check that a ticket asks for and nobody recorded is a check to run now.**
 

@@ -55,13 +55,15 @@ Stop the impact before you look for the cause. You do not need to understand an 
 
 Use the invocations in the tool inventory. Quote raw responses in the document, with the query that produced them.
 
-Work from the trigger outwards: the alarm's own definition, then logs and metrics in the firing window, then recent changes (deploys, configuration, infrastructure), then the owner and earlier incidents with the same signature (`grep` in `incidents/`).
+Work from the trigger outwards: the alarm's own definition and its firing history over the last month, then logs and metrics in the firing window, then recent changes (deploys, configuration, infrastructure), then the owner and earlier incidents with the same signature (`grep` in `incidents/`).
 
 Apply [references/evidence-rules.md](references/evidence-rules.md) to every claim before you write it. For a Kubernetes workload, read [references/kubernetes-signals.md](references/kubernetes-signals.md) first.
 
 A source you could not reach goes into Open questions with the query you would have run. It is never reported as "no data".
 
 **Exit:** the document holds the alarm definition, the firing window, what changed before it, and the owner.
+
+**Short path.** When impact is `none` or `ended` and the firing history shows this alert on most days of the month, the subject is the monitor and not this firing. Keep the hypotheses to what the monitor counts, its threshold and its window; climb only the detection rung; and propose the change to the monitor's owner. The postmortem can be three lines.
 
 ### 5. Generate hypotheses
 
