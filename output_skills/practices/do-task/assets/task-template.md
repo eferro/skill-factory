@@ -21,9 +21,17 @@
 
 <Links, dependencies on other tasks, what is out of scope.>
 
+## Clarifications
+
+<Written in Phase 3: the answers, and one sentence on what is being done, what is not, and what success looks like.>
+
 ## Design (selected)
 
 <Written in Phase 4: the alternative chosen and why the others were not.>
+
+## Test hardening
+
+<Written in Phases 5 to 7: what was tested, what could not be seen failing, the mutants and what the review changed.>
 
 ## Validation
 

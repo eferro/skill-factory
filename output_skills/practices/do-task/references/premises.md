@@ -1,6 +1,6 @@
 # Checking the premises of a task
 
-A task is written before the work starts, often weeks before, by someone who knew less than you will in ten minutes. Each of these checks exists because a task was once done perfectly on top of a claim that was false.
+A task is written before the work starts, often weeks before, by someone who knew less than you will in ten minutes. Each of these checks exists because a task was once done perfectly on top of a claim that was false. Skip the ones that have no object in this project, and say which you skipped.
 
 - **Verify the route, not the component.** When a premise is about what a user sees ("a user who types X gets Y"), read forward from the entry point (the route table, the dispatcher, an adapter) and stop at the first thing that can answer. Calling the component directly proves the component, not the path to it.
 - **Value claims get one search.** "Nobody uses it", "the last caller of X", "at parity with the old one": check usage data or search the callers before you build on it.
