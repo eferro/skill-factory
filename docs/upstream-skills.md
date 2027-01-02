@@ -49,3 +49,4 @@ methodology. There is no upstream skill to sync; see each `credits.md`.
 | practices/capturing-project-knowledge | Emilio Carrión gist | 2026-07-14 |
 | testing/nullables | James Shore, "Testing Without Mocks" | 2026-02-01 |
 | practices/incident-response | Own process; mitigation catalogue after Jennifer Mace, "Generic Mitigations" (Google SRE) | 2027-01-01 |
+| practices/do-task | Own process; test review after Kent Beck's Test Desiderata, edge-case pass after Gojko Adzic's Bug Magnet | 2027-01-02 |
