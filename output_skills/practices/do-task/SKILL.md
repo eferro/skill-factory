@@ -19,6 +19,10 @@ The flow is generic; the commands are not. Each project keeps one file that says
 
 Read it before Phase 1. If it does not exist, create it from [assets/workflow-template.md](assets/workflow-template.md) with the user. Fill in only what this task needs, and run each command once before you record it. Write `(not available)` for a step the project cannot do yet, such as mutation testing, and say so in the Phase 8 report.
 
+## Companion skills
+
+Phases 5, 6 and 7 are each a skill of their own in this repository: `tdd`, `mutation-testing` and `test-desiderata`. When one is installed, invoke it for its phase and follow it; this file only says where the phase starts and when it ends. When it is not installed, do the phase from the lines below.
+
 ## Task types
 
 The phases are the same for every type. What Phase 12 proves changes:
@@ -64,6 +68,8 @@ Find everything that is unclear before design starts: a question now is cheap, a
 
 ### 5. Implement under TDD
 
+Companion skill: `tdd`.
+
 - Baseline first: the project's tests and checks are green before any edit. A red baseline is fixed or surfaced, not worked around.
 - For each acceptance criterion: a failing test, the least code that passes it, a tidy-up. A new test does not count until you have seen it fail for the right reason.
 - Before calling a criterion done, make an edge-case pass: empty, one, many; missing and malformed input; boundaries; the unhappy paths.
@@ -73,13 +79,13 @@ Find everything that is unclear before design starts: a question now is cheap, a
 
 ### 6. Mutation testing
 
-Run the project's mutation tool on the code this task changed. Triage every surviving mutant: a gap gets a test; an equivalent mutant gets one line saying why it cannot change behaviour. A deletion with no new logic skips this phase, with the reason written down.
+Companion skill: `mutation-testing`. Run the project's mutation tool on the code this task changed. Triage every surviving mutant: a gap gets a test; an equivalent mutant gets one line saying why it cannot change behaviour. A deletion with no new logic skips this phase, with the reason written down.
 
 **Exit:** every survivor is triaged, or the phase is skipped with its reason in the task.
 
 ### 7. Review the tests (gated)
 
-Review the tests from Phases 5 and 6 against Kent Beck's test desiderata: isolated, fast, readable, specific, behavioural. Propose fixes for what you find, and apply only the ones the user agrees to. Re-run the mutants whose killing tests changed.
+Companion skill: `test-desiderata`. Review the tests from Phases 5 and 6 against Kent Beck's test desiderata: isolated, fast, readable, specific, behavioural. Propose fixes for what you find, and apply only the ones the user agrees to. Re-run the mutants whose killing tests changed.
 
 **Exit:** the new tests are at least as readable and as fast as the suite around them, and the user signed off the changes.
 
